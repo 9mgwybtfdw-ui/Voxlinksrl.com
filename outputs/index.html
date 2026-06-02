@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dubnote | Vox Link</title>
+  <style>
+    :root {
+      --bg1: #2f63dc;
+      --bg2: #3f82e9;
+      --bg3: #2ec7f3;
+      --text: #eef5ff;
+      --muted: rgba(230, 240, 255, 0.78);
+      --line: rgba(255, 255, 255, 0.18);
+      --pill: rgba(255, 255, 255, 0.12);
+      --purple: #a84fff;
+      --cyan: #4ec8ff;
+      --yellow: #f0ef90;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 48%, var(--bg3) 100%);
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1rem; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(39, 85, 189, 0.32);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-row {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.7rem;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .menu-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .menu-toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .menu-dropdown {
+      position: absolute;
+      right: 0;
+      top: 50px;
+      min-width: 170px;
+      background: rgba(31, 63, 150, 0.95);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 0.35rem;
+      display: none;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.25);
+    }
+
+    .menu-dropdown.open { display: block; }
+
+    .menu-dropdown a {
+      display: block;
+      color: #eaf4ff;
+      text-decoration: none;
+      padding: 0.62rem 0.72rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .menu-dropdown a:hover { background: rgba(255,255,255,0.14); }
+
+    .btn-pill {
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 999px;
+      padding: 0.7rem 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, rgba(168,79,255,0.9), rgba(85,162,255,0.9));
+      box-shadow: 0 12px 30px rgba(72, 95, 220, 0.35);
+    }
+
+    .hero {
+      min-height: calc(100vh - 76px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3.2rem 0 4rem;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      right: -220px;
+      bottom: -220px;
+      background: radial-gradient(circle, rgba(100, 215, 255, 0.35), rgba(100, 215, 255, 0));
+      pointer-events: none;
+    }
+
+    .hero-wrap {
+      max-width: 980px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--pill);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 7vw, 6rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      text-shadow: 0 8px 24px rgba(19, 39, 106, 0.3);
+    }
+
+    .accent-yellow { color: var(--yellow); }
+    .accent-pink { color: #f0ddff; }
+
+    .hero p {
+      font-size: clamp(1.25rem, 2.4vw, 1.9rem);
+      color: var(--muted);
+      max-width: 980px;
+      margin: 0 auto 0.6rem;
+      line-height: 1.35;
+    }
+
+    .hero-small {
+      font-size: 1.1rem;
+      color: rgba(233, 243, 255, 0.72);
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.2rem;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      color: #eaf4ff;
+      padding: 0.7rem 1.2rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .hero-preview {
+      max-width: 740px;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: 0 18px 40px rgba(22, 45, 119, 0.35);
+    }
+
+    .hero-preview img { width: 100%; display: block; }
+
+    section.core {
+      padding: 2.8rem 0;
+      background: linear-gradient(180deg, rgba(24, 89, 205, 0.1), rgba(31, 167, 241, 0.1));
+      backdrop-filter: blur(5px);
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      text-align: center;
+      margin-bottom: 0.65rem;
+      text-shadow: 0 6px 20px rgba(19, 39, 106, 0.25);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 780px;
+      margin: 0 auto 1.8rem;
+      font-size: 1.05rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .glass-card {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.09);
+      border-radius: 18px;
+      padding: 1rem;
+    }
+
+    .glass-card h3 { margin-bottom: 0.45rem; }
+    .glass-card p { color: var(--muted); }
+    .team-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .team-photo {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.28);
+      display: block;
+    }
+    .team-caption {
+      color: #111111;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .team-roles {
+      display: grid;
+      gap: 0.65rem;
+    }
+    .role-card {
+      border: 1px solid #d8e4ff;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 0.7rem 0.8rem;
+    }
+    .team-roles .role-name {
+      font-weight: 800;
+      color: #111111 !important;
+      margin-bottom: 0.15rem;
+    }
+    .team-roles .role-title {
+      color: #1a1a1a !important;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+    .team-heading {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 900;
+      margin-bottom: 0.65rem;
+      color: #111111;
+      letter-spacing: -0.02em;
+    }
+    .team-caption {
+      font-weight: 700;
+    }
+    .qr-card {
+      display: grid;
+      gap: 0.75rem;
+      align-content: start;
+    }
+    .qr-image {
+      width: min(100%, 220px);
+      background: #fff;
+      border-radius: 8px;
+      padding: 0.75rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+    }
+    .qr-link {
+      color: #ffffff;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .app-shell {
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(18, 40, 106, 0.56);
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 540px;
+      box-shadow: 0 18px 40px rgba(19, 39, 106, 0.35);
+    }
+
+    .app-menu {
+      background: rgba(0, 0, 0, 0.12);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      border-right: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .menu-item {
+      border: none;
+      text-align: left;
+      border-radius: 10px;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      padding: 0.66rem 0.72rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .menu-item.active, .menu-item:hover {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+    }
+
+    .app-content { padding: 1.2rem; }
+    .content-page { display: none; }
+    .content-page.active { display: block; }
+
+    .recording-center {
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.8rem;
+      text-align: center;
+    }
+
+    .mic-button {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(140deg, #8b6cff, #4ec8ff);
+      box-shadow: 0 0 36px rgba(135, 144, 255, 0.58);
+    }
+
+    .mic-button.recording {
+      background: linear-gradient(145deg, #ff849f, #f1495f);
+      animation: pulse 1.25s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .recording-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+    .mic-hint {
+      margin-top: 0.35rem;
+      font-size: 0.92rem;
+      color: rgba(234, 244, 255, 0.9);
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 0.5rem 0.65rem;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-generate {
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 0.64rem 1rem;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(168,79,255,0.8), rgba(78,200,255,0.8));
+    }
+
+    textarea, select {
+      width: 100%;
+      margin: 0.3rem 0 0.8rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 0.72rem;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .audio-output {
+      margin-top: 1rem;
+      padding: 0.85rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.09);
+    }
+
+    .audio-output audio { width: 100%; margin: 0.65rem 0; }
+    .note-item, .history-item { background: rgba(255,255,255,0.1); border-radius: 10px; padding: 0.7rem; margin-bottom: 0.55rem; }
+    .voice-box {
+      margin: 0.9rem 0 0.6rem;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(0,0,0,0.18);
+      border-radius: 12px;
+      padding: 0.75rem;
+    }
+    .voice-box h4 {
+      margin-bottom: 0.45rem;
+    }
+    .voice-tools {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .voice-tools .btn-generate {
+      white-space: nowrap;
+    }
+    .voice-status {
+      font-size: 0.92rem;
+      color: rgba(234,244,255,0.95);
+      margin-top: 0.4rem;
+    }
+    .voice-manual {
+      margin-top: 0.55rem;
+    }
+    .voice-manual input {
+      width: 100%;
+      margin-top: 0.3rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.62rem;
+      background: rgba(0, 0, 0, 0.2);
+      color: #fff;
+    }
+
+    .keywords { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .keyword { border: 1px solid rgba(255,255,255,0.24); border-radius: 999px; padding: 0.3rem 0.62rem; }
+
+    footer {
+      margin-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      background: rgba(20, 47, 126, 0.35);
+      padding: 1.2rem 0;
+    }
+
+    .footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; }
+
+    @media (max-width: 980px) {
+      .summary-grid, .footer-grid { grid-template-columns: 1fr; }
+      .app-shell { grid-template-columns: 1fr; }
+      .app-menu { flex-direction: row; overflow-x: auto; }
+      .hero { min-height: auto; padding-top: 2rem; }
+      .team-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-row">
+      <a class="brand" href="#home">
+        <img src="./assets/logo-voxlink.jpeg" alt="Logo Vox Link">
+        <span>Vox Link</span>
+      </a>
+      <div class="menu-wrap">
+        <button class="btn-pill" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Prova Dubnote Gratis</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Apri menu">⋯</button>
+        <div class="menu-dropdown" id="menuDropdown">
+          <a href="#home">Home</a>
+          <a href="#funzionalita">Soluzioni</a>
+          <a href="#contattaci">Contattaci</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-wrap">
+      <div class="hero-chip">✨ Prodotto di Punta: Dubnote</div>
+      <h1>Abbattiamo le barriere.<br><span class="accent-yellow">Diamo potere</span> alla tua <span class="accent-pink">voce.</span></h1>
+      <p>Dubnote e l'ecosistema AI che trasforma il tuo audio in appunti intelligenti e traduce le tue parole in 30 lingue, mantenendo intatto il calore del tuo timbro vocale.</p>
+      <p class="hero-small">Nato a Norcia, progettato per l'inclusione di studenti con DSA e professionisti del turismo.</p>
+      <div class="hero-actions">
+        <button class="btn-pill" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Inizia la Prova Gratuita</button>
+        <button class="btn-outline" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Scopri come funziona</button>
+      </div>
+      <div class="hero-preview">
+        <img src="./assets/hero-scene.jpeg" alt="Dubnote scenario">
+      </div>
+    </div>
+  </header>
+
+  <section class="core" id="funzionalita" style="margin-top: 5rem;">
+    <div class="container">
+      <h2 class="section-title">Le nostre soluzioni</h2>
+      <p class="section-subtitle">Due percorsi separati: Voice Cloning per creare audio con la tua identita vocale e Smart Notes per trasformare registrazioni in appunti utili.</p>
+
+      <div class="summary-grid">
+        <article class="glass-card">
+          <h3>Descrizione Prodotto</h3>
+          <p>Dubnote e una piattaforma AI pensata per trasformare la voce in contenuti immediatamente utili. L'utente registra un audio direttamente dal sito, sceglie la lingua di partenza e quella di arrivo, e puo ottenere una versione tradotta della propria voce mantenendo un timbro naturale e riconoscibile.</p>
+          <p>Il prodotto nasce per studenti, guide turistiche, creator e professionisti che lavorano spesso con spiegazioni vocali, lezioni, visite guidate, riunioni o contenuti da condividere con persone di lingue diverse. L'obiettivo e abbattere le barriere linguistiche senza togliere personalita alla comunicazione: non solo testo tradotto, ma voce, tono e intenzione.</p>
+          <p>Dubnote unisce due funzioni principali: Voice Cloning, per ascoltare la propria voce in un'altra lingua, e Smart Notes, per trasformare registrazioni lunghe o disordinate in appunti chiari. In questo modo una singola registrazione puo diventare audio multilingua, materiale di studio, scaletta di lavoro o contenuto pronto per essere condiviso.</p>
+        </article>
+        <article class="glass-card">
+          <h3>Smart Notes: trascrizione intelligente</h3>
+          <p>La funzione Smart Notes trascrive l'audio in modo ordinato ed elimina automaticamente ridondanze, ripetizioni e frasi inutili. Dalla registrazione estrae concetti chiave, date, formule e action items, trasformando una spiegazione vocale in appunti pronti da studiare, condividere o usare come scaletta di lavoro.</p>
+          <div class="keywords">
+            <span class="keyword">concetti chiave</span>
+            <span class="keyword">date</span>
+            <span class="keyword">formule</span>
+            <span class="keyword">action items</span>
+            <span class="keyword">zero ridondanze</span>
+          </div>
+        </article>
+        <article class="glass-card" id="team">
+          <h3 class="team-heading">Il nostro team</h3>
+          <div class="team-layout">
+            <div>
+              <img src="./assets/team-voxlink.jpeg" alt="Team Vox Link" class="team-photo">
+              <p class="team-caption">🤝 Un team giovane, multidisciplinare e orientato all'impatto.</p>
+            </div>
+            <div class="team-roles">
+              <div class="role-card">
+                <p class="role-name">👨‍💻 Tommaso Novelli</p>
+                <p class="role-title">⚙️ Responsabile sviluppo tecnologico</p>
+              </div>
+              <div class="role-card">
+                <p class="role-name">👩‍💼 Beatrice Onori</p>
+                <p class="role-title">📊 Responsabile economico-giuridica</p>
+              </div>
+              <div class="role-card">
+                <p class="role-name">📣 Amrah Ameti</p>
+                <p class="role-title">📈 Responsabile Marketing</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card qr-card">
+          <h3>QR Code del sito</h3>
+          <img src="./assets/qr-dubnote.png" alt="QR Code Dubnote" class="qr-image">
+          <p>Scansiona il QR per aprire la demo Dubnote sul dispositivo collegato allo stesso ambiente locale.</p>
+          <p class="qr-link">http://192.168.1.140:3000</p>
+        </article>
+      </div>
+
+      <div class="app-shell" id="app">
+        <aside class="app-menu">
+          <button class="menu-item active" onclick="showPage('voice', this)">Voice Cloning</button>
+          <button class="menu-item" onclick="showPage('smartnotes', this)">Smart Notes</button>
+        </aside>
+
+        <main class="app-content">
+          <div id="voice" class="content-page active">
+            <div class="recording-center">
+              <h3>Prova la tua voce tradotta</h3>
+              <p id="recordingStatus">Registra una frase nella tua voce</p>
+              <button class="mic-button" id="micBtn" onclick="toggleRecording()">🎤</button>
+              <div class="recording-actions">
+                <button type="button" id="cloneFromRecordingBtn" class="btn-generate" onclick="processVoiceCloning()" disabled>Genera voce tradotta</button>
+              </div>
+              <p id="micHint" class="mic-hint">Stato microfono: controllo in corso...</p>
+            </div>
+            <h3 style="margin-top:1rem;">Lingue</h3>
+            <label for="sourceLanguageSelect">Traduci da</label>
+            <select id="sourceLanguageSelect">
+              <option value="it" selected>Italiano</option>
+              <option value="en">English</option>
+              <option value="es">Espanol</option>
+              <option value="fr">Francais</option>
+              <option value="de">Deutsch</option>
+              <option value="pt">Portugues</option>
+              <option value="nl">Nederlands</option>
+              <option value="pl">Polski</option>
+              <option value="tr">Turkce</option>
+              <option value="ru">Russian</option>
+              <option value="ar">Arabic</option>
+              <option value="hi">Hindi</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
+              <option value="zh">Chinese</option>
+            </select>
+            <label for="targetLanguageSelect">Traduci a</label>
+            <select id="targetLanguageSelect">
+              <option value="en" selected>English</option>
+              <option value="it">Italiano</option>
+              <option value="es">Espanol</option>
+              <option value="fr">Francais</option>
+              <option value="de">Deutsch</option>
+              <option value="pt">Portugues</option>
+              <option value="nl">Nederlands</option>
+              <option value="pl">Polski</option>
+              <option value="tr">Turkce</option>
+              <option value="ru">Russian</option>
+              <option value="ar">Arabic</option>
+              <option value="hi">Hindi</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
+              <option value="zh">Chinese</option>
+            </select>
+            <div class="voice-box">
+              <h4>Le mie voci</h4>
+              <div class="voice-tools">
+                <select id="voiceSelect"></select>
+                <button type="button" class="btn-generate" onclick="loadVoices()">↻ Aggiorna voci</button>
+              </div>
+              <div class="voice-manual">
+                <label for="voiceIdManual">Voice ID per clonare nella stessa lingua</label>
+                <input id="voiceIdManual" type="text" value="EkI3rgw8n3Wq49vHm7MM" placeholder="es. 21m00Tcm4TlvDq8ikWAM">
+              </div>
+              <p id="voiceStatus" class="voice-status">Per tradurre in un'altra lingua usiamo direttamente la voce registrata. Il Voice ID serve se vuoi solo clonare nella stessa lingua.</p>
+            </div>
+            <div class="audio-output" id="audioOutput" style="display:none;">
+              <p>Audio generato</p>
+              <audio id="audioPlayer" controls style="display:none;"></audio>
+              <button type="button" id="downloadBtn" class="btn-generate" onclick="downloadAudio()" style="display:none;">⬇️ Scarica Audio</button>
+            </div>
+          </div>
+
+          <div id="smartnotes" class="content-page">
+            <h3>Smart Notes</h3>
+            <div class="note-item"><strong>Trascrizione intelligente:</strong> converte l'audio in testo pulito, eliminando pause, ripetizioni e ridondanze.</div>
+            <div class="note-item"><strong>Concetti chiave:</strong> estrae automaticamente argomenti principali, parole importanti e collegamenti logici.</div>
+            <div class="note-item"><strong>Date:</strong> riconosce scadenze, appuntamenti, periodi storici e riferimenti temporali presenti nella registrazione.</div>
+            <div class="note-item"><strong>Formule:</strong> individua formule, simboli, passaggi matematici o espressioni tecniche utili allo studio.</div>
+            <div class="note-item"><strong>Action items:</strong> trasforma indicazioni e compiti in una lista di azioni concrete da svolgere.</div>
+            <div class="keywords">
+              <span class="keyword">trascrizione</span>
+              <span class="keyword">concetti chiave</span>
+              <span class="keyword">date</span>
+              <span class="keyword">formule</span>
+              <span class="keyword">action items</span>
+              <span class="keyword">zero ridondanze</span>
+            </div>
+            <h3 style="margin-top:1rem;">Cronologia</h3>
+            <div class="history-item">15/01/2026 14:32 - Clip guida tradotta IT > EN</div>
+            <div class="history-item">15/01/2026 12:15 - Note smart da lezione universitaria</div>
+            <div class="history-item">14/01/2026 09:42 - Voice cloning demo per team</div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <section class="core" id="pricing">
+    <div class="container">
+      <h2 class="section-title">Piani Dubnote</h2>
+      <p class="section-subtitle">Starter, Premium e Team per scuole, turismo e professionisti.</p>
+    </div>
+  </section>
+
+  <footer id="contattaci">
+    <div class="container footer-grid">
+      <div><strong>Dubnote</strong><br>Voice, translated.</div>
+      <div><strong>Prodotto</strong><br>Smart Notes<br>Voice Cloning</div>
+      <div><strong>Azienda</strong><br>Vox Link S.r.l.s.<br>Norcia (PG)</div>
+      <div><strong>Contatti</strong><br>info@voxlink.example</div>
+    </div>
+  </footer>
+
+  <script>
+    let isRecording = false;
+    let mediaRecorder;
+    let currentStream = null;
+    let audioChunks = [];
+    let lastRecordedBlob = null;
+    let generatedAudioUrl = '';
+
+    function ensureMicReadyContext() {
+      if (window.location.protocol === 'file:') {
+        document.getElementById('recordingStatus').textContent = 'Apertura versione corretta del sito...';
+        window.location.href = 'http://localhost:3000';
+        throw new Error('Apri il sito da http://localhost:3000 (non file://).');
+      }
+      const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      if (!window.isSecureContext && !isLocalhost) {
+        throw new Error('Contesto non sicuro: usa HTTPS o localhost.');
+      }
+    }
+
+    function setMicHint(message) {
+      const el = document.getElementById('micHint');
+      if (el) el.textContent = message;
+    }
+
+    function setVoiceStatus(message) {
+      const el = document.getElementById('voiceStatus');
+      if (el) el.textContent = message;
+    }
+
+    async function loadVoices() {
+      const voiceSelect = document.getElementById('voiceSelect');
+      if (!voiceSelect) return;
+
+      setVoiceStatus('Caricamento voci dal tuo account ElevenLabs...');
+      voiceSelect.innerHTML = '';
+
+      try {
+        const res = await fetch('/api/voices');
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || 'Errore caricamento voci');
+        }
+
+        const voices = Array.isArray(data.voices) ? data.voices : [];
+        if (!voices.length) {
+          setVoiceStatus('Nessuna voce trovata nel tuo account.');
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'Nessuna voce disponibile';
+          voiceSelect.appendChild(opt);
+          return;
+        }
+
+        voices.forEach((voice, idx) => {
+          const opt = document.createElement('option');
+          opt.value = voice.voice_id;
+          opt.textContent = `${voice.name} (${voice.category || 'voice'})`;
+          if (idx === 0) opt.selected = true;
+          voiceSelect.appendChild(opt);
+        });
+
+        const warning = data.warning ? ` (${data.warning})` : '';
+        setVoiceStatus(`Voci caricate: ${voices.length}. Seleziona la voce per il cloning.${warning}`);
+      } catch (err) {
+        setVoiceStatus(`Errore voci: ${err.message}. Inserisci un Voice ID manuale e continua.`);
+      }
+    }
+
+    async function updateMicEnvironmentStatus() {
+      try {
+        if (window.location.protocol === 'file:') {
+          setMicHint('Stato microfono: apri da http://localhost:3000, non da file://');
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          setMicHint('Stato microfono: questo browser/app non supporta getUserMedia.');
+          return;
+        }
+        if (!window.MediaRecorder) {
+          setMicHint('Stato microfono: MediaRecorder non supportato in questo browser/app.');
+          return;
+        }
+        if (navigator.permissions && navigator.permissions.query) {
+          const result = await navigator.permissions.query({ name: 'microphone' });
+          if (result.state === 'granted') {
+            setMicHint('Stato microfono: permesso già concesso.');
+          } else if (result.state === 'prompt') {
+            setMicHint('Stato microfono: clicca il microfono e poi scegli "Consenti".');
+          } else {
+            setMicHint('Stato microfono: permesso negato. Riabilitalo dalle impostazioni sito/browser.');
+          }
+          return;
+        }
+        setMicHint('Stato microfono: clicca il microfono per richiedere il permesso.');
+      } catch {
+        setMicHint('Stato microfono: impossibile leggere i permessi, prova a cliccare il microfono.');
+      }
+    }
+
+    function showPage(pageId, buttonEl) {
+      const pages = document.querySelectorAll('.content-page');
+      const buttons = document.querySelectorAll('.menu-item');
+      pages.forEach((p) => p.classList.remove('active'));
+      buttons.forEach((b) => b.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      buttonEl.classList.add('active');
+    }
+
+    function toggleRecording() {
+      if (!isRecording) startRecording();
+      else stopRecording();
+    }
+
+    function getSupportedAudioMimeType() {
+      const candidates = [
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/mp4',
+        'audio/ogg;codecs=opus'
+      ];
+      for (const type of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(type)) {
+          return type;
+        }
+      }
+      return '';
+    }
+
+    function cleanupRecordingState(statusText) {
+      isRecording = false;
+      const micBtn = document.getElementById('micBtn');
+      if (micBtn) micBtn.classList.remove('recording');
+      if (statusText) document.getElementById('recordingStatus').textContent = statusText;
+      if (currentStream) {
+        currentStream.getTracks().forEach((track) => track.stop());
+        currentStream = null;
+      }
+    }
+
+    async function startRecording() {
+      const statusEl = document.getElementById('recordingStatus');
+      const cloneBtn = document.getElementById('cloneFromRecordingBtn');
+      try {
+        ensureMicReadyContext();
+        if (isRecording) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('Browser non compatibile con il microfono.');
+        }
+        if (!window.MediaRecorder) {
+          throw new Error('Registrazione audio non supportata su questo browser.');
+        }
+
+        statusEl.textContent = 'Richiesta permesso microfono...';
+        cloneBtn.disabled = true;
+        lastRecordedBlob = null;
+
+        currentStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          }
+        });
+
+        const mimeType = getSupportedAudioMimeType();
+        mediaRecorder = mimeType
+          ? new MediaRecorder(currentStream, { mimeType })
+          : new MediaRecorder(currentStream);
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const blobType = mediaRecorder.mimeType || 'audio/webm';
+          const audioBlob = new Blob(audioChunks, { type: blobType });
+          lastRecordedBlob = audioBlob;
+          document.getElementById('recordingStatus').textContent = 'Registrazione pronta. Scegli lingua e genera.';
+          document.getElementById('cloneFromRecordingBtn').disabled = false;
+          cleanupRecordingState();
+        };
+
+        mediaRecorder.onerror = () => {
+          cleanupRecordingState('Errore durante la registrazione.');
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+        document.getElementById('micBtn').classList.add('recording');
+        document.getElementById('recordingStatus').textContent = 'Registrazione in corso... premi di nuovo il microfono per fermare.';
+      } catch (err) {
+        cleanupRecordingState();
+        const message = err && err.message ? err.message : 'Permesso microfono non concesso.';
+        if (err && err.name === 'NotAllowedError') {
+          setMicHint('Stato microfono: accesso negato. Consenti il microfono nelle impostazioni del sito.');
+        } else if (err && err.name === 'NotFoundError') {
+          setMicHint('Stato microfono: nessun microfono trovato sul dispositivo.');
+        } else if (err && err.name === 'NotReadableError') {
+          setMicHint('Stato microfono: microfono occupato da un’altra app.');
+        } else if (err && err.name === 'SecurityError') {
+          setMicHint('Stato microfono: contesto non sicuro, usa localhost o https.');
+        } else {
+          setMicHint('Stato microfono: errore tecnico, verifica permessi e riprova.');
+        }
+        statusEl.textContent = 'Microfono non disponibile. Controlla i permessi del browser.';
+        alert('Errore accesso microfono: ' + message);
+      }
+    }
+
+    function stopRecording() {
+      if (!mediaRecorder || mediaRecorder.state !== 'recording') return;
+      mediaRecorder.stop();
+      document.getElementById('recordingStatus').textContent = 'Elaborazione registrazione...';
+    }
+
+    async function blobToBase64(blob) {
+      const arrayBuffer = await blob.arrayBuffer();
+      const bytes = new Uint8Array(arrayBuffer);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
+    }
+
+    async function processVoiceCloning() {
+      const btn = document.getElementById('cloneFromRecordingBtn');
+      const status = document.getElementById('recordingStatus');
+      const sourceLanguage = document.getElementById('sourceLanguageSelect').value;
+      const targetLanguage = document.getElementById('targetLanguageSelect').value;
+      const manualVoiceId = (document.getElementById('voiceIdManual')?.value || '').trim();
+      const voiceId = manualVoiceId || document.getElementById('voiceSelect')?.value || '';
+      const audioOutput = document.getElementById('audioOutput');
+      const audioPlayer = document.getElementById('audioPlayer');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const sourceBlob = lastRecordedBlob;
+
+      if (!sourceBlob) {
+        alert('Registra prima un audio dal microfono.');
+        return;
+      }
+      if (sourceLanguage === targetLanguage && !voiceId) {
+        alert('Seleziona prima una voce in "Le mie voci".');
+        return;
+      }
+
+      btn.textContent = 'Elaborazione...';
+      btn.disabled = true;
+      status.textContent = sourceLanguage === targetLanguage
+        ? 'Clonaggio voce in corso...'
+        : 'Traduzione della tua voce in corso...';
+
+      try {
+        const audioBase64 = await blobToBase64(sourceBlob);
+        const response = await fetch('/api/speech-to-speech', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            audioBase64,
+            mimeType: sourceBlob.type || 'audio/wav',
+            sourceLanguage,
+            targetLanguage,
+            voiceId
+          })
+        });
+
+        if (!response.ok) {
+          const err = await response.json().catch(() => ({}));
+          throw new Error(err.error || 'Errore nella clonazione da registrazione.');
+        }
+
+        const audioBlob = await response.blob();
+        const mode = response.headers.get('X-Dubnote-Mode') || '';
+        const warning = response.headers.get('X-Dubnote-Warning') || '';
+        if (generatedAudioUrl) URL.revokeObjectURL(generatedAudioUrl);
+        generatedAudioUrl = URL.createObjectURL(audioBlob);
+
+        audioOutput.style.display = 'block';
+        audioPlayer.style.display = 'block';
+        downloadBtn.style.display = 'inline-block';
+        audioPlayer.src = generatedAudioUrl;
+        audioPlayer.play().catch(() => {});
+        status.textContent = mode === 'speech-to-speech-fallback'
+          ? warning || 'Clonazione completata senza traduzione: abilita dubbing_write per tradurre.'
+          : sourceLanguage === targetLanguage
+            ? 'Clonazione completata!'
+            : 'Traduzione completata!';
+      } catch (err) {
+        status.textContent = 'Errore durante la clonazione.';
+        alert(err.message);
+      } finally {
+        btn.textContent = 'Genera voce tradotta';
+        btn.disabled = false;
+      }
+    }
+
+    function downloadAudio() {
+      if (!generatedAudioUrl) {
+        alert('Nessun audio da scaricare.');
+        return;
+      }
+      const link = document.createElement('a');
+      link.href = generatedAudioUrl;
+      link.download = `dubnote_${Date.now()}.mp3`;
+      link.click();
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('menuDropdown').classList.remove('open');
+      });
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuDropdown = document.getElementById('menuDropdown');
+    menuToggle.addEventListener('click', () => {
+      menuDropdown.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menuDropdown.contains(e.target) && !menuToggle.contains(e.target)) {
+        menuDropdown.classList.remove('open');
+      }
+    });
+
+    updateMicEnvironmentStatus();
+    loadVoices();
+  </script>
+</body>
+</html>

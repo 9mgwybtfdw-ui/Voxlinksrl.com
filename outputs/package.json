@@ -1,0 +1,9 @@
+{
+  "name": "dubnote-voxlink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing + demo app con integrazione ElevenLabs",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "dubnote-voxlink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dubnote Vox Link web app with ElevenLabs integration",
+  "scripts": {
+    "start": "node outputs/server.js",
+    "build": "echo \"No build step required\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
